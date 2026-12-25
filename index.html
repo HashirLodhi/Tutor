@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Level Code Lab — Python practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/eclipse.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">&lt;/&gt;</span> Code Lab</a>
+        <button class="new-file" id="resetCode"><span>+</span> Start practice</button>
+        <nav>
+          <p class="nav-label">A LEVEL COMPUTER SCIENCE</p>
+          <a class="nav-item active" id="practiceNav" href="#"><span>⌘</span> Practice</a>
+          <a class="nav-item" id="topicsNav" href="#"><span>◈</span> Topics</a>
+        </nav>
+        <div class="daily-card">
+          <div class="daily-icon">✦</div>
+          <p>Practise by topic</p>
+          <strong>Algorithms</strong>
+          <div class="streak-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="profile"><div class="avatar">MH</div><div><strong>Muhammad</strong><small>Free plan</small></div><button>•••</button></div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div class="crumbs"><span>Algorithms</span><b>/</b><strong id="challengeTitle">Linear search</strong></div>
+          <div class="top-actions"><button class="icon-button" title="Settings">⚙</button><button class="help">? Help</button></div>
+        </header>
+
+        <div class="content-grid">
+          <section class="lesson-panel">
+            <div id="topicLibrary" hidden>
+              <div class="lesson-kicker"><span></span> A LEVEL COMPUTER SCIENCE · PYTHON</div>
+              <h1>Choose a topic</h1>
+              <p>Pick a topic to read a short guide and load a runnable example into the Python editor.</p>
+              <div class="topic-picker">
+                <button data-topic="linear"><span>01</span><strong>Linear Searching</strong><b>→</b></button>
+                <button data-topic="binary"><span>02</span><strong>Binary Searching</strong><b>→</b></button>
+                <button data-topic="bubble"><span>03</span><strong>Bubble Sort</strong><b>→</b></button>
+                <button data-topic="insertion"><span>04</span><strong>Insertion Sort</strong><b>→</b></button>
+                <button data-topic="adt"><span>05</span><strong>Abstract Data Types (ADT)</strong><b>→</b></button>
+                <button data-topic="recursion"><span>06</span><strong>Recursion</strong><b>→</b></button>
+                <button data-topic="oop"><span>07</span><strong>Object-Oriented Programming (OOP)</strong><b>→</b></button>
+                <button data-topic="files"><span>08</span><strong>File Processing &amp; Exception Handling</strong><b>→</b></button>
+              </div>
+            </div>
+            <div id="topicDetail">
+            <div class="lesson-kicker"><span></span> A LEVEL COMPUTER SCIENCE · PYTHON</div>
+            <h1 id="lessonHeading">Write a linear search</h1>
+            <p id="lessonDescription">Create a function that searches a list from the first item to the last. Return True if the target is present, otherwise return False.</p>
+            <div class="topic-notes"><h2>How it works</h2><p id="topicConcept"></p><h2>Steps</h2><p id="topicSteps"></p><p class="complexity" id="topicComplexity"></p></div>
+            <div class="example"><div class="example-label">TASK · ALGORITHMS</div><code>linear_search([12, 7, 23, 5], 23) <em>→</em> True</code></div>
+            <div class="hint-box"><button id="hintButton">⌁&nbsp; Show a hint</button><p id="hintText" hidden>Loop through each value in the list. Compare it with the target and return True when they match. If the loop finishes, return False.</p></div>
+            <button class="browse-topics" id="browseTopics">← All topics</button>
+            </div>
+          </section>
+
+          <section class="ide-panel">
+            <div class="editor-card">
+              <div class="editor-toolbar"><div class="file-tab"><span class="js-dot">PY</span> solution.py <button aria-label="Close">×</button></div><div class="editor-tools"><button id="clearCode">Clear</button><button class="ai-help-button" id="aiHelpButton">✦ Get help with AI</button><span></span><button class="run-button" id="runCode"><i>▶</i> Run code <kbd>Ctrl ↵</kbd></button></div></div>
+              <div class="code-wrap"><textarea id="codeEditor" spellcheck="false" aria-label="Python code editor"></textarea></div>
+            </div>
+            <div class="panel-resizer" id="resizer"></div>
+            <div class="output-card" id="outputCard">
+              <div class="output-toolbar"><div><button class="output-tab active">Output</button></div><button class="clear-output" id="clearOutput">Clear output</button></div>
+              <div class="console" id="console" aria-label="Program terminal"><div class="console-placeholder">Run your code to see the output here.</div></div>
+            </div>
+            <section class="ai-help-card" id="aiHelpCard" aria-live="polite" hidden>
+              <div class="ai-help-heading"><h2>AI code help</h2><button id="closeAiHelp" aria-label="Close AI code help">×</button></div>
+              <p id="aiHelpStatus">Review your code and explain any problems.</p>
+              <p class="ai-privacy-note">Your code is sent to Groq for review. It won’t be changed unless you choose “Use corrected code.”</p>
+              <div id="aiHelpResult" hidden>
+                <h3>What I found</h3><ul id="aiMistakes"></ul>
+                <h3>Corrected code</h3><pre><code id="aiCorrectedCode"></code></pre>
+                <h3>Learning tip</h3><p id="aiLearningTip"></p>
+                <button class="apply-ai-code" id="applyAiCode">Use corrected code</button>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+    <div class="toast" id="toast">All checks passed — nice work! ✨</div>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
